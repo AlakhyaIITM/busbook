@@ -1,0 +1,36 @@
+# --- Never commit real business data ---
+*.xlsm
+*.xlsx
+*.xls
+*.csv
+!docs/issues.csv
+!scripts/**/fixtures/*.csv
+exports/
+backups/
+data/
+*.dump
+*.sql.gz
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Node ---
+node_modules/
+dist/
+.vite/
+*.log
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+mlruns/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

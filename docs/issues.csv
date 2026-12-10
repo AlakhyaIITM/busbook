@@ -1,0 +1,154 @@
+id,title,phase,module
+P0-1,Create private GitHub repo and push scaffold,0,Setup
+P0-2,Create Supabase project; enable email OTP login,0,Setup
+P0-3,Scaffold React + TypeScript + Vite PWA with Tailwind,0,Setup
+P0-4,Connect Cloudflare Pages deploy on push,0,Setup
+P0-5,Write first SQL migration: 24 tables from the data model,0,Setup
+P0-6,Row-level security policies for 5 roles,0,Setup
+P0-7,Nightly backup workflow (pg_dump to private repo or Google Drive),0,Setup
+P0-8,Synthetic seed data generator,0,Setup
+A1,"Today: collected (cash/UPI), receipts, expenses",1,A. Dashboard
+A2,"This month: expected vs collected, dues, expenses, profit",1,A. Dashboard
+A3,"Waiting items: parent approvals, expiries, unpaid salaries",1,A. Dashboard
+A4,"Charts: revenue vs expense, profit trend, collection by route",2,A. Dashboard
+A5,"Quick buttons: Collect Fee, Add Expense, Add Fuel, Due Lists",2,A. Dashboard
+B1,"Add, edit, search: name (English + Bengali), class, section, roll, guardian, two phones, route, stop, fee",1,B. Students
+B2,Service type: pickup / drop / both,1,B. Students
+B3,Start month with pro-rated first month,1,B. Students
+B4,Status: Active / Left from a month,1,B. Students
+B5,"Mark ""O"" for any month",1,B. Students
+B6,"Student page: dues grid, payments, receipts, balance or credit",1,B. Students
+B7,Spelling-tolerant name search,1,B. Students
+B8,Fee history and fee change from a month,2,B. Students
+B9,Concession or discount,2,B. Students
+B10,Route or stop change from a date,2,B. Students
+B11,"Mark a whole route ""O"" for a holiday month",2,B. Students
+B12,Bulk import or edit from Excel,2,B. Students
+B13,Year-end class promotion and carry-forward,2,B. Students
+B14,Student photo and emergency contact,3,B. Students
+C1,"Dues grid per route: Paid / Partly paid / O / Due, in colour",1,C. Dues
+C2,Totals per student: months and amounts paid and left,1,C. Dues
+C3,"Defaulter list by route, month, minimum amount",1,C. Dues
+C4,Previous year's dues carried forward,1,C. Dues
+C5,"WhatsApp reminder, message pre-filled",2,C. Dues
+C6,Reminder log,2,C. Dues
+C7,Optional late fee,3,C. Dues
+D1,Search by student name or phone,1,D. Collect fee and receipt
+D2,"Amount-first split: oldest first, partial balance, advance credit",1,D. Collect fee and receipt
+D3,Manual override of the split,1,D. Collect fee and receipt
+D4,"Method: Cash / UPI / Bank / Cheque, with reference or UTR",1,D. Collect fee and receipt
+D5,"Screenshot share-in from WhatsApp, with amount and UTR read automatically",1,D. Collect fee and receipt
+D6,Duplicate UTR warning,1,D. Collect fee and receipt
+D7,Screenshot saved as proof,1,D. Collect fee and receipt
+D8,Automatic receipt number per year,1,D. Collect fee and receipt
+D9,"Receipt PDF: letterhead, student, months, amount in words, balance, UPI QR",1,D. Collect fee and receipt
+D10,One-tap share to WhatsApp or WhatsApp Web,1,D. Collect fee and receipt
+D11,Reprint or resend any receipt,1,D. Collect fee and receipt
+D12,Edit any payment; revised receipt; audit log entry,1,D. Collect fee and receipt
+D13,Void with reason,1,D. Collect fee and receipt
+D14,Daily collection register,1,D. Collect fee and receipt
+D15,"Approve or reject parent ""I've paid""",2,D. Collect fee and receipt
+D16,Refunds,2,D. Collect fee and receipt
+D17,Monthly demand bill (optional),2,D. Collect fee and receipt
+E1,Generate one A4 PDF page per bus,1,E. Due list for bus staff
+E2,"Columns: name (English + Bengali), contact, fee, due months, total due",1,E. Due list for bus staff
+E3,"Header: bus, route, incentive receiver, date issued",1,E. Due list for bus staff
+E4,Record issue date per bus per month,1,E. Due list for bus staff
+E5,Share each page to that bus's staff on WhatsApp,1,E. Due list for bus staff
+E6,Re-issue mid-month,2,E. Due list for bus staff
+F1,"One incentive receiver per bus, with dates",2,F. Staff incentive (10%)
+F2,Automatic 10% on current-month fees after due list issue,2,F. Staff incentive (10%)
+F3,Split multi-month payments; incentive on current month only,2,F. Staff incentive (10%)
+F4,Report per bus per month: earned / paid / balance,2,F. Staff incentive (10%)
+F5,Pay incentive; posts expense,2,F. Staff incentive (10%)
+F6,Manual adjustment with reason,2,F. Staff incentive (10%)
+G1,"Automatic 5% of collected revenue, May to March",2,G. School incentive (5%)
+G2,Payable-to-school running balance,2,G. School incentive (5%)
+G3,Pay any amount any time; posts expense,2,G. School incentive (5%)
+G4,School statement PDF,2,G. School incentive (5%)
+G5,Balance carried into next year,2,G. School incentive (5%)
+H1,"Add expense: date, category, bus or staff, amount, method, note",1,H. Expenses
+H2,Bill photo,1,H. Expenses
+H3,Edit or delete with audit log,1,H. Expenses
+H4,Editable categories,1,H. Expenses
+H5,"Repeating expenses (EMI, insurance) with reminders",2,H. Expenses
+H6,Vendor list,2,H. Expenses
+I1,"Fuel entry: date, bus, route, litres, rate, amount",1,I. Fuel
+I2,Counted in expenses automatically,1,I. Fuel
+I3,"Odometer, km per litre, cost per km",2,I. Fuel
+I4,Sudden mileage-drop alert,2,I. Fuel
+I5,Petrol pump credit account,3,I. Fuel
+J1,"Bus details: registration, chassis, engine, model, seats, route",1,J. Vehicles
+J2,"Documents with expiry and photo: Tax, Insurance, PUCC, Fitness, Permit, RC",1,J. Vehicles
+J3,"Expiry alerts at 30, 15, 3 days",2,J. Vehicles
+J4,Service schedule and history,2,J. Vehicles
+J5,"Tyre, battery, repair, breakdown, fine logs",2,J. Vehicles
+J6,Bus-to-route assignment by date (stepney swaps),2,J. Vehicles
+J7,Loan or EMI tracker,2,J. Vehicles
+J8,Breakdown-day log with optional parent notice,2,J. Vehicles
+J9,GPS tracking via driver's phone,3,J. Vehicles
+K1,"Staff details: name, role, phones, salary, bus or route",1,K. Staff and salary
+K2,"Pay salary, full or partial; posts expense",1,K. Staff and salary
+K3,Outstanding salary per person,1,K. Staff and salary
+K4,Advances and recovery,2,K. Staff and salary
+K5,Bonuses,2,K. Staff and salary
+K6,"Licence expiry, ID proof, police verification, with alerts",2,K. Staff and salary
+K7,Salary slip PDF to WhatsApp,2,K. Staff and salary
+K8,"Attendance, leave, deductions",3,K. Staff and salary
+L1,Cash book and bank/UPI book,2,L. Money
+L2,Owner drawings and capital,2,L. Money
+L3,Daily closing: counted vs expected cash,2,L. Money
+M1,Monthly P&L,1,M. Reports
+M2,Collection by date range,1,M. Reports
+M3,Fuel by month and bus,1,M. Reports
+M4,Profit by route or bus,2,M. Reports
+M5,"Cost per km, cost per student, mileage",2,M. Reports
+M6,Expenses by category,2,M. Reports
+M7,Year vs year,2,M. Reports
+M8,CA export (Excel and PDF),2,M. Reports
+M9,Route-wise student list for the school,2,M. Reports
+N1,Change one student's fare from a month,1,N. Fares
+N2,"Bulk change by route or all, +₹ or +%, with rounding",2,N. Fares
+N3,Preview of students and revenue affected,2,N. Fares
+N4,Advance paid: honour old rate or charge difference,2,N. Fares
+N5,New-year fare revision,2,N. Fares
+N6,WhatsApp fare-change notice,2,N. Fares
+O1,Shared parent login; search by name only,2,O. Parent portal
+O2,"Dues, months, payment history; no phone numbers",2,O. Parent portal
+O3,Amount entry with month preview,2,O. Parent portal
+O4,"UPI link (Android), app buttons (iPhone), QR (PC)",2,O. Parent portal
+O5,"""I've paid"" with UTR or screenshot",2,O. Parent portal
+O6,Download approved receipts,2,O. Parent portal
+O7,"Stop change or ""no bus next month"" request",3,O. Parent portal
+P1,Own-bus due list with call and WhatsApp buttons,3,P. Staff app
+P2,Own incentive earned and paid,3,P. Staff app
+P3,Pickup and drop check-in,3,P. Staff app
+Q1,"Business profile: letterhead, logo, address, UPI ID",1,"Q. Users, settings and data"
+Q2,School details on receipts,1,"Q. Users, settings and data"
+Q3,"Academic year: create, switch",1,"Q. Users, settings and data"
+Q4,Receipt number format,1,"Q. Users, settings and data"
+Q5,Create and disable logins; reset passwords,1,"Q. Users, settings and data"
+Q6,"Import current and older Excel files, with name clean-up",1,"Q. Users, settings and data"
+Q7,Export everything to Excel,1,"Q. Users, settings and data"
+Q8,"Login visibility settings (School, Parent)",2,"Q. Users, settings and data"
+Q9,Incentive rule settings,2,"Q. Users, settings and data"
+Q10,Audit log viewer,2,"Q. Users, settings and data"
+Q11,Recycle bin,2,"Q. Users, settings and data"
+Q12,Bengali interface and receipt language option,3,"Q. Users, settings and data"
+Q13,Offline entry with later sync,3,"Q. Users, settings and data"
+Q14,Dark and large-text modes,3,"Q. Users, settings and data"
+R1,Create monthly dues on the 1st,1,R. Automatic jobs
+R2,"One payment updates dues, register, receipt number, P&L",1,R. Automatic jobs
+R3,Nightly backup to private repo or Google Drive,1,R. Automatic jobs
+R4,Keep the free database active,1,R. Automatic jobs
+R5,Accrue staff and school incentives,2,R. Automatic jobs
+R6,"Expiry, salary and approval alerts",2,R. Automatic jobs
+R7,"Year-end carry-forward of dues, credits, incentive balances",2,R. Automatic jobs
+4.1,"Data foundation: SQL analytics views, ETL to Parquet, EDA report",4,AI & Data Science
+4.2,"Screenshot extraction: OCR vs vision LLM, matching, eval report",4,AI & Data Science
+4.3,Late-payment prediction with calibration and SHAP,4,AI & Data Science
+4.4,Revenue forecast with prediction intervals,4,AI & Data Science
+4.5,Fuel anomaly detection (robust z-score),4,AI & Data Science
+4.6,Ask your data: text-to-SQL with guardrails and eval set,4,AI & Data Science
+4.7,Route optimisation with OR-Tools,4,AI & Data Science
+4.8,"Portfolio packaging: public demo, write-up, video",4,AI & Data Science
