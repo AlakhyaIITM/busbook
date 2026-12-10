@@ -102,7 +102,7 @@ Setup steps will be added in Phase 0. To load the project plan into GitHub Issue
 
 ```bash
 gh auth login
-./scripts/github/create_issues.sh   # 5 milestones, labels, 153 issues (137 functions + 8 setup + 8 data science)
+python3 scripts/github/create_issues.py AlakhyaIITM/busbook   # 5 milestones, labels, 153 issues (137 functions + 8 setup + 8 data science)
 ```
 
 ## Data and privacy
