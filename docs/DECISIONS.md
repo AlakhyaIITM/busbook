@@ -4,6 +4,7 @@ Short records of key choices and why they were made. Newest first.
 
 | # | Date | Decision | Why | Alternatives rejected |
 |---|---|---|---|---|
+| D11 | 2026-12-10 | Code repo is public; business details in docs shared with consent; real student/parent data never in Git; backups to a separate private location | Portfolio visibility; the people and parties named agreed in writing | Private repo + separate public demo repo |
 | D10 | 2026-12-10 | AI and data science is the final phase (Phase 4), but its data is collected from Phase 1 | Models need history; the core app must work first | Building AI features before the MVP |
 | D9 | 2026-12-10 | Text-to-SQL over RAG for "ask your data" | Business data is tabular, not documents | RAG over exported reports |
 | D8 | 2026-12-09 | One shared parent login: names and dues visible, phone numbers hidden, search-only by default | Simplest for parents; nothing private except phone numbers | Per-family logins; name + phone check |

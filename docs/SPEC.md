@@ -53,7 +53,7 @@ BusBook is a custom web app that installs on a phone like an app (a PWA), backed
 | PDFs | Generated on the device (pdfmake or @react-pdf/renderer) | Receipts and due lists with no server |
 | WhatsApp | Web Share API (phone) and WhatsApp Web link (PC) | One tap shares a PDF, free |
 | Screenshot share-in | Web Share Target API | The app appears in Android's share menu |
-| Backups | GitHub Actions nightly database export to a private repo or Google Drive | Supabase free plan has no automatic backups |
+| Backups | GitHub Actions nightly database export to a separate private repo or Google Drive (never this public repo) | Supabase free plan has no automatic backups |
 | Scheduled jobs | GitHub Actions (cron) | Monthly dues, alerts, Phase 4 model scoring |
 
 ### Free-plan cautions
@@ -62,7 +62,7 @@ BusBook is a custom web app that installs on a phone like an app (a PWA), backed
 - Supabase's free plan has no automatic backups, so the nightly export is required, plus a monthly Excel export.
 - The data is standard Postgres, so moving to a paid plan or another host takes an afternoon.
 
-The main repo stays private because it holds student phone numbers. A separate public demo repo runs on synthetic data.
+The code repo is public (github.com/AlakhyaIITM/busbook). Real student and parent data lives only in Supabase and never enters Git; the public demo runs on synthetic data.
 
 ## Logins and permissions
 
@@ -508,7 +508,7 @@ The app has 137 functions: 59 in Phase 1 (MVP, replaces Excel), 66 in Phase 2, 1
 | --- | --- | --- |
 | R1 | Create monthly dues on the 1st | 1 |
 | R2 | One payment updates dues, register, receipt number, P&L | 1 |
-| R3 | Nightly backup to private repo or Google Drive | 1 |
+| R3 | Nightly backup to a separate private repo or Google Drive | 1 |
 | R4 | Keep the free database active | 1 |
 | R5 | Accrue staff and school incentives | 2 |
 | R6 | Expiry, salary and approval alerts | 2 |
@@ -626,12 +626,13 @@ Excel stays in use until Phase 1 has run for one month alongside it with matchin
 
 | Risk | Mitigation |
 | --- | --- |
-| Data loss | Nightly backup to a private repo or Google Drive, plus monthly Excel export |
+| Data loss | Nightly backup to a separate private repo or Google Drive, plus monthly Excel export |
 | Free plan pauses or changes | Daily use keeps it active; standard Postgres moves to a paid plan or another host in an afternoon |
 | Parent login shared widely | Search-only parent screen; phone numbers never shown; only names and dues visible |
 | Wrong payment recorded | Duplicate UTR check, screenshot kept as proof, edit and void with audit log |
 | School infers revenue | Expense amounts hidden from School login by default |
-| Real data leaking through the public repo | Main repo private; public demo uses synthetic data only |
+| Real data leaking through the public repo | Real data only in Supabase; `.gitignore` blocks data files and `.env`; backups go elsewhere; demo uses synthetic data |
+| Secrets exposed in public code | Service-role key and database URL only in GitHub Actions secrets; frontend uses the public anon key; RLS enforces access |
 | Cloud AI sees personal data | Mask phone numbers and names before calls, or use a local model |
 
 ### Open items
