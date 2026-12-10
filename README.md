@@ -107,7 +107,6 @@ python3 scripts/github/create_issues.py AlakhyaIITM/busbook   # 5 milestones, la
 
 ## Data and privacy
 
-- **This repository must stay private.** It will hold real student and parent data at runtime (in Supabase, never in Git).
 - **No real data is ever committed.** `.gitignore` blocks Excel files, exports and `.env`.
 - A separate **public demo repo** will run on synthetic data for the portfolio.
 - Personal data (phone numbers, names) is masked before any call to a cloud AI API.
