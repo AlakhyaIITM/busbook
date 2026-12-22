@@ -1,6 +1,7 @@
 # supabase
 
 - `migrations/`: SQL schema and row-level security policies, applied in order.
+- `tests/`: SQL tests (raise on failure; run in a rolled-back transaction). CI runs them on every push.
 - `seed.sql`: synthetic seed data only (P0-8). Never real student or parent data.
 
 ## Migrations
@@ -16,12 +17,29 @@ service role / SQL editor can. That is intentional.
 
 - Money is integer paise (`bigint`, columns end in `_paise`); months are a `month_date` domain (first of month).
 - Duplicate UTRs are rejected (case- and space-insensitive; a voided payment frees its UTR).
+- A UPI payment needs a UTR or a screenshot; a payment can only be allocated to its own student's months.
+- One current receipt per payment and per receipt number; revisions keep the number.
 - One incentive receiver per bus at any date (exclusion constraint).
-- One current version per receipt number; revisions keep the number.
-- Students, dues, payments, receipts, submissions, incentives, expenses, fuel and salary rows cannot be hard-deleted.
+- Students, fee history, dues, payments, receipts, submissions, due-list issues, incentives, expenses, fuel and
+  salary rows cannot be hard-deleted.
 - `audit_log` is append-only; every other table writes to it on insert/update/delete.
 
-### Apply
+### Test locally (Docker)
+
+```sh
+docker run -d --name busbook-db -e POSTGRES_PASSWORD=postgres -p 54322:5432 supabase/postgres:17.12.0.012
+export PGHOST=localhost PGPORT=54322 PGUSER=postgres PGPASSWORD=postgres
+for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
+psql -v ON_ERROR_STOP=1 -q -f supabase/tests/0001_schema_test.sql   # ends with ALL SCHEMA TESTS PASSED
+docker rm -f busbook-db
+```
+
+### Apply to the live project
+
+Before applying: CI is green, and (once real data exists) a fresh backup has been taken. To roll back a
+brand-new schema, drop and recreate the `public` schema objects; after real data exists, roll forward
+with a new migration instead.
+
 
 Supabase dashboard → SQL Editor → paste and run each file in order, or with the Supabase CLI:
 

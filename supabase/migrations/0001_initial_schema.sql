@@ -300,6 +300,7 @@ create table public.fee_dues (
   created_at        timestamptz not null default now(),
   updated_at        timestamptz not null default now(),
   unique (student_id, month),
+  unique (id, student_id),  -- target for payment_allocations' same-student FK
   check (status <> 'o' or amount_paise = 0)
 );
 create index fee_dues_year_month_idx on public.fee_dues (academic_year_id, month);
@@ -328,7 +329,8 @@ create table public.payments (
   voided_at              timestamptz,
   void_reason            text,
   check ((voided_at is null) = (void_reason is null)),
-  check (method <> 'upi' or source = 'import' or utr is not null)
+  check (method <> 'upi' or source = 'import' or utr is not null or screenshot_path is not null),
+  unique (id, student_id)  -- target for payment_allocations' same-student FK
 );
 -- D6: the same UTR cannot be recorded twice (a voided payment frees its UTR for re-entry).
 create unique index payments_utr_unique on public.payments (upper(btrim(utr)))
@@ -343,15 +345,20 @@ create index payments_created_by_idx on public.payments (created_by);
 -- =============================================================================
 create table public.payment_allocations (
   id            uuid primary key default gen_random_uuid(),
-  payment_id    uuid not null references public.payments (id),
-  fee_due_id    uuid not null references public.fee_dues (id),
+  payment_id    uuid not null,
+  fee_due_id    uuid not null,
+  student_id    uuid not null references public.students (id),
   amount_paise  bigint not null check (amount_paise > 0),
   is_manual     boolean not null default false,  -- D3 admin override of the split
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
-  unique (payment_id, fee_due_id)
+  unique (payment_id, fee_due_id),
+  -- A payment can only pay its own student's months (siblings get separate payments, D3 decision).
+  foreign key (payment_id, student_id) references public.payments (id, student_id),
+  foreign key (fee_due_id, student_id) references public.fee_dues (id, student_id)
 );
-create index payment_allocations_fee_due_id_idx on public.payment_allocations (fee_due_id);
+create index payment_allocations_fee_due_id_idx on public.payment_allocations (fee_due_id, student_id);
+create index payment_allocations_student_id_idx on public.payment_allocations (student_id);
 
 -- =============================================================================
 -- 16. receipts — one series per year; edits add a 'revised' version with the
@@ -376,7 +383,9 @@ create table public.receipts (
 -- At most one current (non-superseded) version per receipt number.
 create unique index receipts_one_current on public.receipts (academic_year_id, receipt_no)
   where status <> 'revised';
-create index receipts_payment_id_idx on public.receipts (payment_id);
+-- One current receipt per payment (one receipt per student per payment; revisions keep history).
+create unique index receipts_one_current_per_payment on public.receipts (payment_id)
+  where status <> 'revised';
 create index receipts_created_by_idx on public.receipts (created_by);
 
 -- =============================================================================
@@ -541,6 +550,7 @@ create index reminders_sent_by_idx on public.reminders (sent_by);
 
 -- =============================================================================
 -- 24. audit_log — who, what, when, old value, new value. Append-only.
+--     Holds full row copies (incl. phone numbers): P0-6 must make it admin-only.
 -- =============================================================================
 create table public.audit_log (
   id           bigint generated always as identity primary key,
@@ -632,8 +642,9 @@ declare
     'salary_payments', 'reminders'
   ];
   no_delete_tables text[] := array[
-    'students', 'fee_dues', 'payments', 'receipts', 'parent_submissions',
-    'staff_incentives', 'school_incentives', 'expenses', 'fuel_logs', 'salary_payments'
+    'students', 'fee_history', 'fee_dues', 'payments', 'receipts', 'parent_submissions',
+    'due_list_issues', 'staff_incentives', 'school_incentives', 'expenses', 'fuel_logs',
+    'salary_payments'
   ];
 begin
   foreach t in array business_tables loop
