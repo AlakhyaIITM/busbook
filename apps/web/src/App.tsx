@@ -25,7 +25,9 @@ export default function App() {
       </header>
 
       {!online && (
-        <div className="bg-stone-800 px-4 py-2 text-center text-sm text-white">{t.status.offline}</div>
+        <div role="status" className="bg-stone-800 px-4 py-2 text-center text-sm text-white">
+          {t.status.offline}
+        </div>
       )}
 
       <main className="flex-1 space-y-4 p-4">
@@ -42,17 +44,22 @@ export default function App() {
         </section>
 
         <p className="text-sm text-stone-500">{t.home.comingSoon}</p>
-        <p className={`text-xs ${isSupabaseConfigured ? 'text-green-700' : 'text-red-700'}`}>
+        <p role="status" className={`text-xs ${isSupabaseConfigured ? 'text-green-700' : 'text-red-700'}`}>
           {isSupabaseConfigured ? t.status.dbConnected : t.status.dbMissing}
         </p>
       </main>
 
       {/* Bottom nav: thumb-reachable on a phone held in one hand. */}
-      <nav className="sticky bottom-0 grid grid-cols-4 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]">
+      <nav
+        aria-label="Main"
+        className="sticky bottom-0 grid grid-cols-4 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]"
+      >
         {navItems.map((item, i) => (
           <button
             key={item}
-            className={`py-3 text-sm ${i === 0 ? 'font-semibold text-brand-700' : 'text-stone-500'}`}
+            type="button"
+            aria-current={i === 0 ? 'page' : undefined}
+            className={`min-h-12 text-sm ${i === 0 ? 'font-semibold text-brand-700' : 'text-stone-600'}`}
           >
             {item}
           </button>

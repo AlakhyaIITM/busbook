@@ -11,7 +11,10 @@ npm run dev        # http://localhost:5173
 npm run build      # type-check + production build into dist/ (with service worker)
 npm run preview    # serve dist/ to test install/offline
 npm run lint
+npm test           # unit tests (vitest)
 ```
+
+Node 22.12+ (see `.nvmrc`).
 
 Only the Supabase **publishable (anon)** key goes in the frontend. Access is enforced by RLS.
 
