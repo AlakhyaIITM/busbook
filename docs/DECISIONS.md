@@ -4,6 +4,7 @@ Short records of key choices and why they were made. Newest first.
 
 | # | Date | Decision | Why | Alternatives rejected |
 |---|---|---|---|---|
+| D12 | 2026-12-23 | Roles read from `public.users`; base tables open only to admin/family (and staff for own bus); school reads students through a safe-column view, parents only through search/dues/history functions | RLS filters rows, not columns, and every login shares Postgres's `authenticated` role, so phones/guardian/stop can only be hidden by not exposing the base table. Functions also enforce search-only (3+ letters, max 10) for the shared parent login | Column GRANTs (can't differ per login); `security_invoker` views (would need base-table access, exposing phones); a separate contacts table (breaks the 24-table model) |
 | D11 | 2026-12-10 | Code repo is public; business details in docs shared with consent; real student/parent data never in Git; backups to a separate private location | Portfolio visibility; the people and parties named agreed in writing | Private repo + separate public demo repo |
 | D10 | 2026-12-10 | AI and data science is the final phase (Phase 4), but its data is collected from Phase 1 | Models need history; the core app must work first | Building AI features before the MVP |
 | D9 | 2026-12-10 | Text-to-SQL over RAG for "ask your data" | Business data is tabular, not documents | RAG over exported reports |

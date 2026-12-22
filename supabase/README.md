@@ -8,10 +8,22 @@
 
 | File | Issue | What |
 |---|---|---|
-| `0001_initial_schema.sql` | P0-5 | The 24 tables from SPEC → Data model, enums, indexes, constraints, `updated_at` + audit triggers, no-delete triggers. RLS **enabled** on every table, **no policies yet**. |
+| `0001_initial_schema.sql` | P0-5 | The 24 tables from SPEC → Data model, enums, indexes, constraints, `updated_at` + audit triggers, no-delete triggers. RLS **enabled** on every table. |
 
-Until P0-6 adds per-role policies, the API roles (`anon`, `authenticated`) can read and write nothing: only the
-service role / SQL editor can. That is intentional.
+| `0002_rls_policies.sql` | P0-6 | Row-level security for the 5 roles, `student_directory` view, parent search functions. |
+
+### Who can see what (0002)
+
+| Role | Reads | Writes |
+|---|---|---|
+| admin | everything | everything (hard deletes still blocked) |
+| family | everything except `audit_log` and other logins | nothing |
+| school | routes, stops, vehicles, academic years, `fee_dues`, `school_incentives`, `student_directory` (no phones/guardian/stop) | nothing |
+| parent | only via `parent_find_students(q)` (3+ letters, max 10), `parent_student_dues(id)`, `parent_student_payments(id)` | insert a pending `parent_submissions` row (use `Prefer: return=minimal`; it can't read submissions back) |
+| staff | own bus: its route's students (with phones), their dues, due-list issues, own staff row, own incentives | nothing |
+
+`anon` has no table access at all. A login with no `users` row, or `is_active = false`, sees nothing.
+Why the view/functions instead of plain policies: see `docs/DECISIONS.md` (D12).
 
 ### Rules baked into the schema
 
@@ -30,7 +42,7 @@ service role / SQL editor can. That is intentional.
 docker run -d --name busbook-db -e POSTGRES_PASSWORD=postgres -p 54322:5432 supabase/postgres:17.12.0.012
 export PGHOST=localhost PGPORT=54322 PGUSER=postgres PGPASSWORD=postgres
 for f in supabase/migrations/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done
-psql -v ON_ERROR_STOP=1 -q -f supabase/tests/0001_schema_test.sql   # ends with ALL SCHEMA TESTS PASSED
+for f in supabase/tests/*.sql; do psql -v ON_ERROR_STOP=1 -q -f "$f"; done   # each ends with ALL ... TESTS PASSED
 docker rm -f busbook-db
 ```
 

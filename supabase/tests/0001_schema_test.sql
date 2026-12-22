@@ -27,9 +27,6 @@ select pg_temp.expect(
 select pg_temp.expect(
   not exists (select 1 from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity),
   'RLS enabled on every table');
-select pg_temp.expect(
-  not exists (select 1 from pg_policies where schemaname = 'public'),
-  'no policies yet (added in P0-6)');
 
 -- Synthetic fixtures -----------------------------------------------------------
 insert into auth.users (id, email) values
@@ -129,14 +126,16 @@ select pg_temp.expect(
   (select new_data->>'name' from audit_log where record_id = '00000000-0000-0000-0000-0000000000c2' and action = 'UPDATE') = 'Route 7A',
   'audit row stores the new value');
 
--- API roles see nothing without policies ---------------------------------------
+-- A signed-in login with no users row sees nothing -------------------------------
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000ff","role":"authenticated"}', true);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000ff', true);
 set local role authenticated;
 select pg_temp.expect((select count(*) from students) = 0, 'authenticated sees no students');
 select pg_temp.expect((select count(*) from audit_log) = 0, 'authenticated sees no audit_log');
 select pg_temp.expect_error($$ insert into vehicles (registration) values ('WB00 0002') $$, 'authenticated cannot insert');
 reset role;
 set local role anon;
-select pg_temp.expect((select count(*) from payments) = 0, 'anon sees no payments');
+select pg_temp.expect_error($$ select count(*) from payments $$, 'anon cannot read payments');
 reset role;
 
 rollback;
