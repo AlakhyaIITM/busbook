@@ -8,7 +8,7 @@ BusBook runs the day-to-day operations of **Sarkar Auto**, which provides school
 |---|---|
 | **Owner** | Mrityunjay Sarkar, Sarkar Auto |
 | **Built by** | Alakhya Sarkar, Data Analyst and Operations Manager (BS in Data Science, IIT Madras) |
-| **Status** | 📐 Specification complete · Phase 0 (setup) next |
+| **Status** | 🏗️ Phase 0 (setup) in progress: PWA scaffold and database schema done |
 | **Spec** | [`docs/SPEC.md`](docs/SPEC.md) |
 
 ---
@@ -98,7 +98,18 @@ busbook/
 
 ## Getting started
 
-Setup steps will be added in Phase 0. To load the project plan into GitHub Issues:
+**Web app** (needs Node 20+):
+
+```bash
+cd apps/web
+cp .env.example .env        # add your Supabase URL and publishable key
+npm install
+npm run dev                 # http://localhost:5173
+```
+
+**Database:** apply the SQL files in `supabase/migrations/` in order (see [`supabase/README.md`](supabase/README.md)).
+
+To load the project plan into GitHub Issues:
 
 ```bash
 gh auth login
