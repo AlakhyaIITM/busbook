@@ -13,6 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  authorship:
+    name: Commit authorship (sole author, no co-author trailers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check every commit on this branch
+        run: |
+          if git log --no-merges --format='%B' HEAD | grep -qi '^co-authored-by:'; then
+            echo "::error::A commit has a Co-authored-by trailer. This repo has a single author."; exit 1
+          fi
+          others=$(git log --no-merges --format='%ae' HEAD | sort -u | grep -vx 'alakhyasarkar735216@gmail.com' || true)
+          if [ -n "$others" ]; then echo "::error::Unexpected author email(s): $others"; exit 1; fi
+          echo "Authorship OK"
+
   web:
     name: Web (lint, typecheck, test, build)
     runs-on: ubuntu-latest
