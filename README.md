@@ -98,16 +98,29 @@ busbook/
 
 ## Getting started
 
-**Web app** (needs Node 20+):
+Needs Node 22.12+ and Docker. Everything below runs on your machine with synthetic data only.
+
+**1. Backend** (Postgres, Auth, API and the Studio dashboard), from the repo root:
+
+```bash
+npx supabase start          # applies supabase/migrations/ and loads supabase/seed.sql
+                            # Studio: http://127.0.0.1:54423 · API: http://127.0.0.1:54421
+npx supabase stop           # when done (add --no-backup to wipe the data)
+```
+
+**2. Web app:**
 
 ```bash
 cd apps/web
-cp .env.example .env        # add your Supabase URL and publishable key
 npm install
-npm run dev                 # http://localhost:5173
+# point it at the local backend: create .env.local (not committed) with
+#   VITE_SUPABASE_URL=http://127.0.0.1:54421
+#   VITE_SUPABASE_PUBLISHABLE_KEY=<local publishable key, see supabase/README.md>
+npm run dev -- --host       # http://localhost:5173 (and your Wi-Fi address for a phone)
 ```
 
-**Database:** apply the SQL files in `supabase/migrations/` in order (see [`supabase/README.md`](supabase/README.md)).
+For the real project use `.env` (copy `.env.example`) and apply the migrations as in
+[`supabase/README.md`](supabase/README.md).
 
 To load the project plan into GitHub Issues:
 

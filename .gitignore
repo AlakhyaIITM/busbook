@@ -34,3 +34,7 @@ mlruns/
 Thumbs.db
 .vscode/
 .idea/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
