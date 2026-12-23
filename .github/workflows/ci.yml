@@ -32,7 +32,7 @@ jobs:
       - run: npm run build
 
   db:
-    name: Database (migrations + schema tests)
+    name: Database (migrations, tests, seed)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -60,3 +60,11 @@ jobs:
           for f in supabase/tests/*.sql; do
             psql -v ON_ERROR_STOP=1 -q -t -o /dev/null -f "$f"
           done
+      - name: Seed matches its generator
+        run: |
+          python3 scripts/synthetic_data/generate_seed.py --out /tmp/seed.sql
+          diff -q supabase/seed.sql /tmp/seed.sql || { echo "::error::supabase/seed.sql is stale: rerun scripts/synthetic_data/generate_seed.py"; exit 1; }
+      - name: Load synthetic seed and check business rules
+        run: |
+          psql -v ON_ERROR_STOP=1 -q -o /dev/null -f supabase/seed.sql
+          psql -v ON_ERROR_STOP=1 -q -t -o /dev/null -f scripts/synthetic_data/check_seed.sql
